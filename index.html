@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cek Lokasi Paket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        #status { color: red; font-weight: bold; }
+        button { padding: 15px 25px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>Lacak Status Pengiriman</h2>
+    <p>Klik tombol di bawah untuk melihat posisi kurir dan paket Anda saat ini.</p>
+    
+    <button onclick="ambilLokasi()">LIHAT LOKASI SEKARANG</button>
+    
+    <p id="status"></p>
+    <div id="hasil"></div>
+
+    <script>
+        function ambilLokasi() {
+            const status = document.getElementById('status');
+            const hasil = document.getElementById('hasil');
+
+            if (!navigator.geolocation) {
+                status.textContent = "Browser kamu tidak mendukung pelacakan.";
+                return;
+            }
+
+            status.textContent = "Sedang menghubungkan ke satelit...";
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    status.style.color = "green";
+                    status.textContent = "Lokasi Berhasil Didapatkan!";
+                    
+                    // Menampilkan hasil (Di dunia nyata, data ini dikirim ke database kamu)
+                    hasil.innerHTML = `
+                        <h3>Koordinat Terdeteksi:</h3>
+                        <p>Latitude: <b>${lat}</b></p>
+                        <p>Longitude: <b>${lon}</b></p>
+                        <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank">
+                            Buka di Google Maps
+                        </a>
+                    `;
+                },
+                (error) => {
+                    status.textContent = "Gagal: Izin lokasi ditolak oleh pengguna.";
+                }
+            );
+        }
+    </script>
+</body>
+</html>
